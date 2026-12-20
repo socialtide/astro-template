@@ -15,19 +15,17 @@
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://d.socialtide.ai https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://d.socialtide.ai wss://d.socialtide.ai https://harbor.socialtide.ai https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://harbor.socialtide.ai
 
 # Cache static assets aggressively
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
 /images/*
   Cache-Control: public, max-age=31536000, immutable
 
-# Cache HTML pages for a short time
-/*.html
-  Cache-Control: public, max-age=300, must-revalidate
-
-# Cache the homepage
-/
-  Cache-Control: public, max-age=300, must-revalidate
+# HTML stays on the Workers default (max-age=0, must-revalidate) so a deploy
+# cannot leave a browser holding HTML that names deleted hashed files.
 
 # Service worker (if used)
 /sw.js
